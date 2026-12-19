@@ -405,6 +405,99 @@ input {
   }
 }
 
+/* ==========================================================================
+   Hint hexagon — the big TV-style hexagon with the answer's initials
+   ========================================================================== */
+.board {
+  position: relative;
+}
+
+.hinthex {
+  --big: calc(var(--hex-w) * 3.1);
+
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Dim the pyramid behind it like the studio lights going down. */
+.hinthex::before {
+  content: '';
+  position: absolute;
+  inset: -12% -14%;
+  background: radial-gradient(closest-side, rgba(20, 26, 53, 0.5) 40%, rgba(20, 26, 53, 0));
+  animation: hinthex-dim 0.35s ease both;
+}
+
+.hinthex__hex {
+  --ring: var(--red);
+
+  position: relative;
+  isolation: isolate;
+  width: var(--big);
+  height: calc(var(--big) * 1.1547);
+  transform-origin: center;
+}
+
+.hinthex__hex--B {
+  --ring: var(--blue);
+}
+
+/* Player-coloured ring */
+.hinthex__hex::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--big) * -0.06);
+  z-index: 0;
+  clip-path: var(--hex-clip);
+  background: var(--ring);
+  transition: background 0.3s ease;
+}
+
+/* Depth layer, as on the tiles */
+.hinthex__hex::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: var(--hex-clip);
+  background: var(--lamp-edge);
+  transform: translateY(calc(var(--big) * 0.05));
+}
+
+.hinthex__face {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  clip-path: var(--hex-clip);
+  background: linear-gradient(165deg, #ffe27a, var(--lamp) 60%);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  /* One letter fills the hexagon; more letters shrink to fit side by side. */
+  font-size: calc(var(--big) * 0.52 / (0.55 + var(--count) * 0.45));
+}
+
+@keyframes hinthex-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hinthex::before {
+    animation: none;
+  }
+}
+
 @keyframes ring-pulse {
   0%,
   100% {

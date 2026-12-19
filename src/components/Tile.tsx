@@ -31,6 +31,7 @@ export function Tile({ tile, owner, active, disabled, onPick }: TileProps) {
       type="button"
       className={className}
       disabled={disabled}
+      data-tile-id={tile.id}
       onClick={() => onPick(tile.id)}
       aria-label={describe(tile.label, owner, active)}
     >
