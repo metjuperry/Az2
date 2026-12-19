@@ -1,4 +1,5 @@
 import type { QuestionStore } from '../storage/QuestionStore'
+import { answerInitials } from '../game/hint'
 import { PLAYERS } from '../game/players'
 import { useGame } from '../hooks/useGame'
 import { Pyramid } from './Pyramid'
@@ -13,11 +14,18 @@ export function PlayMode({ store }: PlayModeProps) {
   const { game, state, pickTile, submitResult, reset } = useGame()
 
   const questionOpen = state.phase === 'answering' || state.phase === 'stealing'
+  const activeEntry = state.activeTileId !== null ? store.get(state.activeTileId) : undefined
 
   return (
     <div className="play">
       <div className="play__board">
-        <Pyramid board={game.board} state={state} onPick={pickTile} />
+        <Pyramid
+          board={game.board}
+          state={state}
+          hint={activeEntry ? answerInitials(activeEntry.answer) : null}
+          answeringPlayer={game.answeringPlayer()}
+          onPick={pickTile}
+        />
         <p className="play__rule">Spoj všechny tři strany pyramidy svou barvou a vyhraj.</p>
       </div>
 
@@ -27,7 +35,7 @@ export function PlayMode({ store }: PlayModeProps) {
         {questionOpen && state.activeTileId !== null ? (
           <QuestionPanel
             tileId={state.activeTileId}
-            entry={store.get(state.activeTileId)}
+            entry={activeEntry}
             stealing={state.phase === 'stealing'}
             answeringPlayer={game.answeringPlayer()}
             onResult={submitResult}

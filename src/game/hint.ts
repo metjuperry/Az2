@@ -44,3 +44,13 @@ export function answersMatch(guess: string, answer: string): boolean {
   const a = normalize(guess)
   return a.length > 0 && a === normalize(answer)
 }
+
+/**
+ * The first letter of every word, upper-cased: what the big hint hexagon
+ * shows. Derived from `buildHint` so both use the same word-start rules.
+ *
+ * `"Karel Čapek"` → `["K", "Č"]`
+ */
+export function answerInitials(answer: string): string[] {
+  return Array.from(buildHint(answer).matchAll(/[\p{L}\p{N}]/gu), (m) => m[0].toUpperCase())
+}
