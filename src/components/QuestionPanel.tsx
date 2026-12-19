@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { answersMatch, buildHint } from '../game/hint'
+import { answersMatch } from '../game/hint'
 import { PLAYERS } from '../game/players'
 import type { Player, QuestionEntry } from '../game/types'
 import { isNarrowScreen, prefersReducedMotion } from '../lib/motion'
@@ -25,30 +25,6 @@ function CrossIcon() {
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
       <path d="M5 5l10 10M15 5 5 15" />
     </svg>
-  )
-}
-
-/** First letters stay visible; every `_` becomes an empty slot to fill. */
-function Hint({ answer }: { answer: string }) {
-  const hint = buildHint(answer)
-  const words = hint.split(/\s+/).filter(Boolean)
-
-  return (
-    <span className="hint" role="img" aria-label={`Nápověda: ${hint}`}>
-      {words.map((word, w) => (
-        <span className="hint__word" key={w} aria-hidden="true">
-          {Array.from(word).map((char, c) =>
-            char === '_' ? (
-              <span className="hint__slot" key={c} />
-            ) : (
-              <span className="hint__char" key={c}>
-                {char}
-              </span>
-            ),
-          )}
-        </span>
-      ))}
-    </span>
   )
 }
 
@@ -120,11 +96,6 @@ export function QuestionPanel({
       </header>
 
       <h2 className="panel__question">{entry.question}</h2>
-
-      <p className="panel__hint">
-        <span>Nápověda</span>
-        <Hint answer={entry.answer} />
-      </p>
 
       <div className="panel__answerRow">
         <input

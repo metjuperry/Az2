@@ -721,43 +721,6 @@ input {
   text-wrap: balance;
 }
 
-.panel__hint {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.9rem;
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-}
-
-.hint {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.9rem;
-}
-
-.hint__word {
-  display: inline-flex;
-  gap: 0.2rem;
-}
-
-.hint__char,
-.hint__slot {
-  display: inline-grid;
-  place-items: end center;
-  min-width: 1.15rem;
-  height: 1.7rem;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.hint__slot {
-  border-bottom: 3px solid var(--line);
-}
-
 .panel__answerRow {
   display: flex;
   gap: 0.5rem;
